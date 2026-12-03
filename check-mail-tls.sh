@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 # Kontrola TLS nastavení poštovního serveru (SMTP + IMAP, DANE, MTA-STS) pro zadanou doménu.
 #
+# Autor: Bc. Josef Jebavý, https://www.josefjebavy.cz/
+#
 # Použití:  check-mail-tls.sh [-s smtp_host] [-i imap_host] [-w dni] [-r resolver] [-4|-6] domena
 #   -s  host pro odesílání pošty (587/465), výchozí smtp.<domena>
 #   -i  host pro IMAP (993/143), výchozí imap.<domena>
@@ -22,7 +24,7 @@ IMAP_HOST=""
 RESOLVER=""
 USE4=1 USE6=1
 
-usage() { sed -n '4,9s/^# \{0,1\}//p' "$0"; exit 2; }
+usage() { sed -n '6,11s/^# \{0,1\}//p' "$0"; exit 2; }
 
 ARGS=("$@")
 while getopts "s:i:w:r:46h" opt; do
